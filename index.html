@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Generate harmonious color palettes and copy HEX values.">
+    <title>Hueform - Color Palette Generator</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="Hueform home">
+        <span class="brand-mark" aria-hidden="true">
+          <span></span>
+          <span></span>
+          <span></span>
+        </span>
+        <span>Hueform</span>
+      </a>
+      <p class="header-note">A small study in color harmony</p>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">Palette generator / 01</p>
+        <div class="intro-grid">
+          <h1 id="page-title">Find colors that already agree.</h1>
+          <p class="intro-copy">
+            Generate a balanced palette, then click any color to copy its HEX value.
+          </p>
+        </div>
+      </section>
+
+      <section class="workspace" aria-label="Color palette controls and results">
+        <div class="toolbar">
+          <div class="harmony-control">
+            <span class="control-label">Harmony</span>
+            <div class="segmented-control" role="group" aria-label="Palette harmony">
+              <button class="mode-button is-active" type="button" data-mode="analogous" aria-pressed="true">
+                Analogous
+              </button>
+              <button class="mode-button" type="button" data-mode="complementary" aria-pressed="false">
+                Complementary
+              </button>
+            </div>
+          </div>
+
+          <button class="generate-button" id="generate-button" type="button">
+            <span>Generate palette</span>
+            <span class="button-icon" aria-hidden="true">↗</span>
+          </button>
+        </div>
+
+        <div class="palette-grid" id="palette-grid" aria-live="polite"></div>
+
+        <div class="workspace-footer">
+          <p><kbd>Space</kbd> to generate</p>
+          <p id="palette-description">Five neighboring hues with a shared visual temperature.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <span>Built with HSL color relationships</span>
+      <span>RGB / HEX / Clipboard</span>
+    </footer>
+
+    <div class="toast" id="toast" role="status" aria-live="polite">Copied #000000</div>
+  </body>
+</html>
